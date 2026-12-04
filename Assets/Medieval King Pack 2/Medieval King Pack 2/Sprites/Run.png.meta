@@ -58,7 +58,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -77,7 +77,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -96,7 +98,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -137,12 +139,12 @@ TextureImporter:
       name: Run_0
       rect:
         serializedVersion: 2
-        x: 57
-        y: 5
-        width: 41
-        height: 52
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +161,12 @@ TextureImporter:
       name: Run_1
       rect:
         serializedVersion: 2
-        x: 216
-        y: 5
-        width: 42
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 160
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +183,12 @@ TextureImporter:
       name: Run_2
       rect:
         serializedVersion: 2
-        x: 375
-        y: 5
-        width: 44
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +205,12 @@ TextureImporter:
       name: Run_3
       rect:
         serializedVersion: 2
-        x: 536
-        y: 14
-        width: 44
-        height: 46
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +227,12 @@ TextureImporter:
       name: Run_4
       rect:
         serializedVersion: 2
-        x: 691
-        y: 5
-        width: 47
-        height: 52
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 640
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +249,12 @@ TextureImporter:
       name: Run_5
       rect:
         serializedVersion: 2
-        x: 855
-        y: 5
-        width: 43
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 800
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +271,12 @@ TextureImporter:
       name: Run_6
       rect:
         serializedVersion: 2
-        x: 1015
-        y: 5
-        width: 43
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 960
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +293,12 @@ TextureImporter:
       name: Run_7
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 11
-        width: 42
-        height: 48
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1120
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,7 +315,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 159e8749571b7e8e08747aabe5bcdf6b
     internalID: 0
     vertices: []
     indices: 

@@ -52,7 +52,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -71,7 +71,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -90,7 +92,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -131,12 +133,12 @@ TextureImporter:
       name: Death_0
       rect:
         serializedVersion: 2
-        x: 63
-        y: 5
-        width: 33
-        height: 56
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.496875, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -153,12 +155,12 @@ TextureImporter:
       name: Death_1
       rect:
         serializedVersion: 2
-        x: 221
-        y: 5
-        width: 30
-        height: 51
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 160
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.496875, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -175,12 +177,12 @@ TextureImporter:
       name: Death_2
       rect:
         serializedVersion: 2
-        x: 377
-        y: 5
-        width: 34
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.496875, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -197,12 +199,12 @@ TextureImporter:
       name: Death_3
       rect:
         serializedVersion: 2
-        x: 534
-        y: 5
-        width: 37
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.496875, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -219,12 +221,12 @@ TextureImporter:
       name: Death_4
       rect:
         serializedVersion: 2
-        x: 680
-        y: 5
-        width: 51
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 640
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.496875, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -241,12 +243,12 @@ TextureImporter:
       name: Death_5
       rect:
         serializedVersion: 2
-        x: 840
-        y: 5
-        width: 51
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 800
+        y: 0
+        width: 160
+        height: 111
+      alignment: 9
+      pivot: {x: 0.496875, y: 0.054054055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -263,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 82b12ada735a1b011842507d9b92961a
     internalID: 0
     vertices: []
     indices: 

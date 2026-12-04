@@ -1,42 +1,58 @@
 using UnityEngine;
 
+/// <summary>Hitbox de ataque do inimigo (filha do inimigo, ligada pelos eventos da animação).</summary>
 public class AtaqueInimigo : MonoBehaviour
 {
-    public int dano = 2; // Inimigo maior bate 2
+    public int dano = 2;
+    [SerializeField] private float forcaKnockback = 6f;
+    [Tooltip("Deixe ligado só para depurar: a hitbox tinha um sprite (goblin/golem) que aparecia no golpe.")]
+    [SerializeField] private bool mostrarSpriteDaHitbox = false;
+
     private Inimigo inimigo;
-    private InimigoMenor inimigoMenor; 
+    private EnemyLife vida;
     private bool jaCausouDano;
 
     void Awake()
     {
         inimigo = GetComponentInParent<Inimigo>();
-        inimigoMenor = GetComponentInParent<InimigoMenor>();
+        vida = GetComponentInParent<EnemyLife>();
+
+        if (!mostrarSpriteDaHitbox)
+        {
+            var sr = GetComponent<SpriteRenderer>();
+            if (sr) sr.enabled = false;
+            var anim = GetComponent<Animator>();
+            if (anim) anim.enabled = false;
+        }
     }
 
     void OnEnable()
     {
         jaCausouDano = false;
-
-        if (inimigoMenor != null)
-        {
-            dano = 1; // Inimigo menor bate 1
-        }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if ((inimigo != null && !inimigo.estaAtacando) ||
-            (inimigoMenor != null && !inimigoMenor.estaAtacando) ||
-            jaCausouDano) return;
+    private void OnTriggerEnter2D(Collider2D other) => TentarAcertar(other);
+    // Stay: se o jogador estava invulnerável quando a hitbox ligou, ainda pode levar o golpe.
+    private void OnTriggerStay2D(Collider2D other) => TentarAcertar(other);
 
-        if (other.CompareTag("Player"))
+    void TentarAcertar(Collider2D other)
+    {
+        if (jaCausouDano || other.isTrigger) return;
+        if (inimigo != null && !inimigo.estaAtacando) return;
+        if (vida != null && vida.EstaMorto) return;
+
+        var player = other.GetComponentInParent<PlayerLife>();
+        if (player == null) return;
+
+        if (player.ReceberDano(dano))
         {
-            var player = other.GetComponent<PlayerLife>();
-            if (player != null)
+            jaCausouDano = true;
+
+            var controle = player.GetComponent<TesteJogo>();
+            if (controle != null && !player.EstaMorto)
             {
-                player.SetHealth(-dano);
-                jaCausouDano = true;
-                Debug.Log($"💥 Dano causado: {dano}");
+                float origemX = inimigo != null ? inimigo.transform.position.x : transform.position.x;
+                controle.Empurrar(new Vector2(player.transform.position.x - origemX, 0f), forcaKnockback);
             }
         }
     }

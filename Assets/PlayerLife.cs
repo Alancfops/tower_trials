@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using TMPro;   
+using TMPro;
 
 public class PlayerLife : MonoBehaviour
 {
@@ -16,6 +16,7 @@ public class PlayerLife : MonoBehaviour
     public TMP_Text lifeText;
 
     [Header("Configuração de Vida")]
+    [Tooltip("Vida base nesta cena. O bônus de nível (ProgressoJogador) é somado no Start.")]
     public int maxLife = 10;
     public int currentLife;
 
@@ -25,24 +26,34 @@ public class PlayerLife : MonoBehaviour
 
     private SpriteRenderer sr;
     private bool invulnerable = false;
+    private bool morto = false;
     private Coroutine redRoutine;
     private Coroutine blinkRoutine;
 
-    private Animator anim;
-    private readonly int morteTrigger = Animator.StringToHash("morrendo");
+    public bool EstaMorto => morto;
+    public bool VidaCheia => currentLife >= maxLife;
 
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
     }
 
+    void OnEnable()
+    {
+        ProgressoJogador.SubiuNivel += AoSubirNivel;
+    }
+
+    void OnDisable()
+    {
+        ProgressoJogador.SubiuNivel -= AoSubirNivel;
+    }
+
     void Start()
     {
+        maxLife += ProgressoJogador.BonusVida;
         currentLife = maxLife;
         UpdateBars(1f);
-
-        if (lifeText != null)
-            lifeText.text = currentLife.ToString();
+        AtualizarTexto();
 
         if (fadePanel != null)
         {
@@ -53,31 +64,74 @@ public class PlayerLife : MonoBehaviour
 
         if (deathText != null)
             deathText.SetActive(false);
+
+        HudProgresso.Garantir();
     }
 
+    /// <summary>Soma (cura) ou subtrai (dano) vida. Mantida para compatibilidade.</summary>
     public void SetHealth(int amount)
     {
-        if (amount < 0 && invulnerable) return;
+        if (amount < 0) ReceberDano(-amount);
+        else if (amount > 0) Curar(amount);
+    }
 
-        currentLife = Mathf.Clamp(currentLife + amount, 0, maxLife);
-        float ratio = (float)currentLife / maxLife;
+    /// <summary>Aplica dano. Retorna false se o dano foi ignorado (invulnerável ou morto).</summary>
+    public bool ReceberDano(int dano)
+    {
+        if (dano <= 0 || morto || invulnerable) return false;
 
-        if (lifeText != null)
-            lifeText.text = currentLife.ToString();
+        currentLife = Mathf.Clamp(currentLife - dano, 0, maxLife);
+        AtualizarBarras();
 
-        SetGreen(ratio);
-
-        if (redRoutine != null) StopCoroutine(redRoutine);
-        redRoutine = StartCoroutine(AnimateRedTo(ratio));
-
-        if (amount < 0 && currentLife > 0)
+        if (currentLife <= 0)
+        {
+            morto = true;
+            if (blinkRoutine != null) StopCoroutine(blinkRoutine);
+            if (sr) sr.enabled = true;
+            StartCoroutine(Die());
+        }
+        else
         {
             if (blinkRoutine != null) StopCoroutine(blinkRoutine);
             blinkRoutine = StartCoroutine(Blink());
         }
 
-        if (currentLife <= 0)
-            StartCoroutine(Die());
+        return true;
+    }
+
+    /// <summary>Cura. Retorna a vida realmente recuperada.</summary>
+    public int Curar(int quantidade)
+    {
+        if (quantidade <= 0 || morto) return 0;
+
+        int antes = currentLife;
+        currentLife = Mathf.Clamp(currentLife + quantidade, 0, maxLife);
+        AtualizarBarras();
+        return currentLife - antes;
+    }
+
+    void AoSubirNivel(int nivel)
+    {
+        if (morto) return;
+        maxLife += ProgressoJogador.VidaPorNivel;
+        currentLife += ProgressoJogador.VidaPorNivel;
+        AtualizarBarras();
+    }
+
+    void AtualizarBarras()
+    {
+        float ratio = maxLife > 0 ? (float)currentLife / maxLife : 0f;
+        AtualizarTexto();
+        SetGreen(ratio);
+
+        if (redRoutine != null) StopCoroutine(redRoutine);
+        redRoutine = StartCoroutine(AnimateRedTo(ratio));
+    }
+
+    void AtualizarTexto()
+    {
+        if (lifeText != null)
+            lifeText.text = currentLife.ToString();
     }
 
     void UpdateBars(float ratio)
@@ -106,6 +160,14 @@ public class PlayerLife : MonoBehaviour
     {
         if (!redbar) yield break;
 
+        // Na cura a barra vermelha acompanha na hora (senão fica "atrás" da verde).
+        float atual = redbar.rectTransform.localScale.x;
+        if (target >= atual)
+        {
+            SetRed(target);
+            yield break;
+        }
+
         yield return new WaitForSeconds(0.25f);
         float start = redbar.rectTransform.localScale.x;
         float t = 0f;
@@ -114,8 +176,7 @@ public class PlayerLife : MonoBehaviour
         while (t < dur)
         {
             t += Time.deltaTime;
-            float x = Mathf.Lerp(start, target, t / dur);
-            SetRed(x);
+            SetRed(Mathf.Lerp(start, target, t / dur));
             yield return null;
         }
         SetRed(target);
@@ -139,26 +200,12 @@ public class PlayerLife : MonoBehaviour
 
     IEnumerator Die()
     {
-        if (fadePanel != null)
-        {
-            Color baseC = fadePanel.color;
-            float t = 0f, dur = 0.6f;
+        var rb = GetComponent<Rigidbody2D>();
+        if (rb) rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
 
-            while (t < dur)
-            {
-                t += Time.deltaTime;
-                float a = Mathf.Lerp(0f, 1f, t / dur);
-                fadePanel.color = new Color(baseC.r, baseC.g, baseC.b, a);
-                yield return null;
-            }
-
-            fadePanel.color = new Color(baseC.r, baseC.g, baseC.b, 1f);
-        }
-
-        if (deathText != null)
-            deathText.SetActive(true);
-
-        yield return new WaitForSeconds(1.5f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        // Tela de derrota (Tentar novamente / Menu principal). Antes: fade + "Fim de jogo!" e
+        // recarregava a cena sozinho.
+        TelaDerrota.Mostrar();
+        yield break;
     }
 }

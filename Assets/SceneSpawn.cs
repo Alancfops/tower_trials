@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SceneSpawn : MonoBehaviour
 {
@@ -7,9 +6,19 @@ public class SceneSpawn : MonoBehaviour
 
     void Start()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (spawnPoint == null) return;
 
-        if (player != null)
-            player.transform.position = spawnPoint.position;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
+
+        player.transform.position = spawnPoint.position;
+
+        // Com interpolação ligada, sincroniza o corpo para não "deslizar" do ponto antigo.
+        var rb = player.GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.position = spawnPoint.position;
+            rb.linearVelocity = Vector2.zero;
+        }
     }
 }
