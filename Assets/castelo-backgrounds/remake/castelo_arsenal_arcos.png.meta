@@ -1,0 +1,1674 @@
+fileFormatVersion: 2
+guid: af1fa3d1332f4730b8ef2a449a445c2c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7120863075234092458
+    second: main_tileset-PARTE3_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 320
+        height: 117
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ad8491e0a04e6e9ee9b6c19896d2ad
+      internalID: 341531638078472266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_1
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 165
+        width: 6
+        height: 9
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185965bd82b44b1988e156b90c7cc8dd
+      internalID: 2023257526414148174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_2
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 152
+        width: 6
+        height: 9
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b4b2ebfd1c4e96a28a61f53b670ba8
+      internalID: 343010230992198867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_3
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 139
+        width: 6
+        height: 9
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a859ccc20940869824c18528410929
+      internalID: 4855104624065997654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 107
+        height: 62
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf958499fe44bab9c54501f80258f48
+      internalID: 1406380083569455443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_5
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 62
+        width: 24
+        height: 55
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a9b74a1520749578b23084d9e9db1e8
+      internalID: 7766764061935982906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_6
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 94
+        width: 49
+        height: 11
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbde2b0c8fda444cac1f46541dba5424
+      internalID: 7489617811942993901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_7
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 62
+        width: 22
+        height: 28
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb3bc2e68e7403e8909c5f79eb566e6
+      internalID: 4246342566111605509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_8
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 62
+        width: 53
+        height: 28
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b3bf3a2dc8421fab1313d10ce0fbfb
+      internalID: 3715119153113724817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_9
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 62
+        width: 27
+        height: 14
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e95fdaf4bf4a61b5c70f50510fa0d2
+      internalID: 3015441814582047189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_10
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 62
+        width: 14
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fab2344aa2e42968994f1ffcb73aee1
+      internalID: 3694039717506092078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_11
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 36
+        width: 14
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0cd76f0a85e44c4a8a4bdef9c6076f1
+      internalID: 1240707497514527385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_12
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 29
+        width: 13
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258ed1ba1f064e06a9154d6e41a02d0f
+      internalID: 3358008309188936011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_13
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 42
+        width: 15
+        height: 19
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf8b08b0e7b4392bea3b76bcb7411af
+      internalID: 3816154811996913648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_14
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 42
+        width: 17
+        height: 18
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e837ea713d45da88a5256b1d44faad
+      internalID: 2995924301355548603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_15
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 51
+        width: 4
+        height: 10
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d57545bfeaf143d8b2bdc01a9706e8da
+      internalID: 8501413656179505180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_16
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 65
+        width: 11
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89f9e67033c4df2a99940f2feebdb98
+      internalID: 4320554843482684112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_17
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 47
+        width: 4
+        height: 11
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40540b19381140d79dd10d14e7a184a7
+      internalID: 5332618874152989281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_18
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 36
+        width: 8
+        height: 7
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aaee707bac14ad98f49758cb25cce32
+      internalID: 5443976381142455159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_19
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 46
+        width: 24
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a872c3a35cd4ff68fb8ffebf773b610
+      internalID: 6093719131831558592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_20
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 37
+        width: 3
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be7e81ac13b64a719298d5fab59466ae
+      internalID: 7862445614042412236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_21
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 38
+        width: 3
+        height: 14
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a319dba4cb49b7bb9fae71a430c01f
+      internalID: 3791230592764870555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_22
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 38
+        width: 3
+        height: 17
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ccb849fb056471089c38fbd3e783ff2
+      internalID: 2813482657413646563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_23
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 37
+        width: 2
+        height: 18
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e0f904c1604ba1a177cdd86b767865
+      internalID: 4406605503701733745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_24
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 32
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 514d25c184f945f2bd6d337a6665e742
+      internalID: 5205786681418257649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_25
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 31
+        width: 11
+        height: 22
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f9b6e36aea7434a8aa374627599c7ba
+      internalID: 1738765526167997162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_26
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 31
+        width: 10
+        height: 22
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeaeecdf4464490b820384903755ce05
+      internalID: 296070036023624297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_27
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 29
+        width: 15
+        height: 29
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2420848389ef4aec8189ec7a8c59c67a
+      internalID: 7628716968512634254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_28
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 42
+        width: 10
+        height: 13
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11cb1e4e7ea47a593e1006dbfd82a3b
+      internalID: 6914054980176534370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_29
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 26
+        width: 10
+        height: 14
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cd8318d2894e1c90c03ae52f8e6a8c
+      internalID: 4363443537247135813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_30
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 27
+        width: 20
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d9877338a64eb7bca2934b13bb67a6
+      internalID: 8596274483734431440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_31
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 47
+        width: 3
+        height: 11
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c2d69a3b934134a6173030c5292f33
+      internalID: 722175557265840958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_32
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 45
+        width: 3
+        height: 13
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dcb0e4c1dbe403698be255fad5d2d9b
+      internalID: 4724983561531915990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_33
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 39
+        width: 5
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805011f17df14324bbf0a9f5cc257bd7
+      internalID: 6034365585585314450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_34
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 40
+        width: 11
+        height: 11
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393be05a94d9473fbb8dbadcb2cfc30d
+      internalID: 1543328145637602318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_35
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 52
+        width: 5
+        height: 7
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b484616a704ad49f6c44b0953bf890
+      internalID: 6298151973857273492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 26
+        width: 4
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d309f9782229480cbee145ed1e452fdd
+      internalID: 6556001165285296616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 7
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612ab3f18437456d940dbd3acd438f95
+      internalID: 2935617562466619094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_38
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 36
+        width: 10
+        height: 3
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dba00bffbbb4d838638243f416f83cc
+      internalID: 7401890639670367963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_39
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 36
+        width: 11
+        height: 3
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db356b743324a619e116cb9af83ca39
+      internalID: 5251869206268438983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_40
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 26
+        width: 3
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4290c3e77ec42aaa4c288ec42f4d114
+      internalID: 7096270055147236478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_41
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 14
+        width: 4
+        height: 7
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc335fd1c7e4190b2fb59bf86b44b81
+      internalID: 6521554568868088465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_42
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 26
+        width: 6
+        height: 5
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdb33619d1e84282b0f96630802ab395
+      internalID: 4598017451867873326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_43
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 15
+        width: 3
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eac284e336e496db92d82eaaea00b32
+      internalID: 1077924757118492982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_44
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 14
+        width: 6
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7590ec8bf46f4a78b439c0766ed1fb5f
+      internalID: 256870118834360607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_45
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 20
+        height: 29
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46ffe835b9b47ccb89d88aeab5fdaa0
+      internalID: 8625579244497505996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_46
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 0
+        width: 13
+        height: 28
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6687d4d7173d41bba273a4a2f3a93a51
+      internalID: 8934248830578436363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_47
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 0
+        width: 14
+        height: 28
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71de9c777bcd4aab95d6a1c845995faf
+      internalID: 5387228001078879907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_48
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 0
+        width: 12
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795af0aaa11d41a78c9e1bbef7301010
+      internalID: 8973461370822449341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_49
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 0
+        width: 12
+        height: 22
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c705eb6545c47899f9095d88bfc5095
+      internalID: 7396874072880724059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_50
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 26
+        width: 9
+        height: 7
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d74dac8c6949be93117f1172e84e1c
+      internalID: 515614178123796479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_51
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 26
+        width: 8
+        height: 12
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c511c01d7040c38812b75d212cfce2
+      internalID: 2803586432244376660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_52
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 26
+        width: 12
+        height: 12
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5d4a3eae75488bb3c34adae2fde0f3
+      internalID: 5938344727412770516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_53
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 26
+        width: 11
+        height: 12
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91eed633d5ff48229867bb35750d8b15
+      internalID: 1546673636508522600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_54
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 28
+        width: 25
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18eb609e758c4f12b6d2dca9d4da0db7
+      internalID: 4710330557091069388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_55
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 7
+        height: 9
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a6bd20982524546a466ee8e9cb5115c
+      internalID: 1609918814702294015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_56
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 0
+        width: 11
+        height: 9
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85e7fd8182249f3ab16b6ac2b1f5501
+      internalID: 6056687447870803958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_57
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 0
+        width: 27
+        height: 15
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7425c6afe87f493dabdbb53ce817fe9d
+      internalID: 6282719007285390963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_58
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 13
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c2f00bb42145c892dc88c376c518cc
+      internalID: 7635219000155900512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_59
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 0
+        width: 18
+        height: 18
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81adc9484aec494f9098375a58a870c7
+      internalID: 480817284737089192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_60
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 0
+        width: 11
+        height: 15
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55eade73dbb479eac678099afee362d
+      internalID: 7037704870151665550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_61
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 0
+        width: 23
+        height: 14
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d295ca1cf1458ea5fd74385f3419d4
+      internalID: 7665565266112189143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_62
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 0
+        width: 8
+        height: 10
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae76478f7b741c08a3282d629f550cc
+      internalID: 5988928276036228396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_63
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 0
+        width: 25
+        height: 15
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0f4c198c52a4d609f6991a8f87af85e
+      internalID: 6828228990311937943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_64
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 1
+        width: 4
+        height: 15
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e613f4013b22406ea82176a9dbccdee1
+      internalID: 1363819245203484355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_65
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 0
+        width: 4
+        height: 15
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6961ac873b4b54aaa1b5ea118018c0
+      internalID: 6641071967863678635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: castelo_arsenal_arcos_66
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 0
+        width: 14
+        height: 14
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc169c9a2f34f3b83c919127dea652d
+      internalID: 5336732788971695863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      castelo_arsenal_arcos_0: 341531638078472266
+      castelo_arsenal_arcos_1: 2023257526414148174
+      castelo_arsenal_arcos_2: 343010230992198867
+      castelo_arsenal_arcos_3: 4855104624065997654
+      castelo_arsenal_arcos_4: 1406380083569455443
+      castelo_arsenal_arcos_5: 7766764061935982906
+      castelo_arsenal_arcos_6: 7489617811942993901
+      castelo_arsenal_arcos_7: 4246342566111605509
+      castelo_arsenal_arcos_8: 3715119153113724817
+      castelo_arsenal_arcos_9: 3015441814582047189
+      castelo_arsenal_arcos_10: 3694039717506092078
+      castelo_arsenal_arcos_11: 1240707497514527385
+      castelo_arsenal_arcos_12: 3358008309188936011
+      castelo_arsenal_arcos_13: 3816154811996913648
+      castelo_arsenal_arcos_14: 2995924301355548603
+      castelo_arsenal_arcos_15: 8501413656179505180
+      castelo_arsenal_arcos_16: 4320554843482684112
+      castelo_arsenal_arcos_17: 5332618874152989281
+      castelo_arsenal_arcos_18: 5443976381142455159
+      castelo_arsenal_arcos_19: 6093719131831558592
+      castelo_arsenal_arcos_20: 7862445614042412236
+      castelo_arsenal_arcos_21: 3791230592764870555
+      castelo_arsenal_arcos_22: 2813482657413646563
+      castelo_arsenal_arcos_23: 4406605503701733745
+      castelo_arsenal_arcos_24: 5205786681418257649
+      castelo_arsenal_arcos_25: 1738765526167997162
+      castelo_arsenal_arcos_26: 296070036023624297
+      castelo_arsenal_arcos_27: 7628716968512634254
+      castelo_arsenal_arcos_28: 6914054980176534370
+      castelo_arsenal_arcos_29: 4363443537247135813
+      castelo_arsenal_arcos_30: 8596274483734431440
+      castelo_arsenal_arcos_31: 722175557265840958
+      castelo_arsenal_arcos_32: 4724983561531915990
+      castelo_arsenal_arcos_33: 6034365585585314450
+      castelo_arsenal_arcos_34: 1543328145637602318
+      castelo_arsenal_arcos_35: 6298151973857273492
+      castelo_arsenal_arcos_36: 6556001165285296616
+      castelo_arsenal_arcos_37: 2935617562466619094
+      castelo_arsenal_arcos_38: 7401890639670367963
+      castelo_arsenal_arcos_39: 5251869206268438983
+      castelo_arsenal_arcos_40: 7096270055147236478
+      castelo_arsenal_arcos_41: 6521554568868088465
+      castelo_arsenal_arcos_42: 4598017451867873326
+      castelo_arsenal_arcos_43: 1077924757118492982
+      castelo_arsenal_arcos_44: 256870118834360607
+      castelo_arsenal_arcos_45: 8625579244497505996
+      castelo_arsenal_arcos_46: 8934248830578436363
+      castelo_arsenal_arcos_47: 5387228001078879907
+      castelo_arsenal_arcos_48: 8973461370822449341
+      castelo_arsenal_arcos_49: 7396874072880724059
+      castelo_arsenal_arcos_50: 515614178123796479
+      castelo_arsenal_arcos_51: 2803586432244376660
+      castelo_arsenal_arcos_52: 5938344727412770516
+      castelo_arsenal_arcos_53: 1546673636508522600
+      castelo_arsenal_arcos_54: 4710330557091069388
+      castelo_arsenal_arcos_55: 1609918814702294015
+      castelo_arsenal_arcos_56: 6056687447870803958
+      castelo_arsenal_arcos_57: 6282719007285390963
+      castelo_arsenal_arcos_58: 7635219000155900512
+      castelo_arsenal_arcos_59: 480817284737089192
+      castelo_arsenal_arcos_60: 7037704870151665550
+      castelo_arsenal_arcos_61: 7665565266112189143
+      castelo_arsenal_arcos_62: 5988928276036228396
+      castelo_arsenal_arcos_63: 6828228990311937943
+      castelo_arsenal_arcos_64: 1363819245203484355
+      castelo_arsenal_arcos_65: 6641071967863678635
+      castelo_arsenal_arcos_66: 5336732788971695863
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
