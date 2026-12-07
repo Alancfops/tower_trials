@@ -101,3 +101,8 @@ InitTestScene*.unity*
 # screenshots geradas pelas ferramentas de captura
 /Capturas/
 *.slnx
+
+# Claude Code: logs locais de sessão
+.claude/sessions/
+.claude/settings.local.json
+.claude/worktrees/
