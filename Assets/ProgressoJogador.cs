@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public static class ProgressoJogador
 {
-    public const int DanoPorNivel = 1;   // a espada evolui: +1 de dano por nível
+    public const int DanoPorNivel = 1;   // a espada evolui: +1 de dano a cada 2 níveis
     public const int VidaPorNivel = 2;   // +2 de vida máxima por nível
 
     public static int Nivel { get; private set; } = 1;
@@ -18,7 +18,8 @@ public static class ProgressoJogador
     // Curva mais íngreme: antes (5 por nível) o jogador chegava ao nível ~10 e a espada
     // ficava forte demais para os golens e chefes.
     public static int XpParaProximoNivel => 10 * Nivel;
-    public static int BonusDano => (Nivel - 1) * DanoPorNivel;
+    // +1 a cada 2 níveis: com +1 por nível o dano dobrava logo no nível 2 (apelão no início)
+    public static int BonusDano => (Nivel - 1) / 2 * DanoPorNivel;
     public static int BonusVida => (Nivel - 1) * VidaPorNivel;
 
     /// <summary>Disparado a cada nível ganho, com o novo nível.</summary>

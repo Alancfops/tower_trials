@@ -20,5 +20,7 @@ public class SceneSpawn : MonoBehaviour
             rb.position = spawnPoint.position;
             rb.linearVelocity = Vector2.zero;
         }
+        var controle = player.GetComponent<TesteJogo>();
+        if (controle != null) controle.AssentarNoChao();
     }
 }

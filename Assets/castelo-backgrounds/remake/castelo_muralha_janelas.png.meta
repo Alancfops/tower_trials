@@ -51,12 +51,14 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 12.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -876,14 +878,6 @@ TextureImporter:
     nameFileIdTable:
       castelo_muralha_janelas_0: 3123828100405282213
       castelo_muralha_janelas_1: 8899855311236303747
-      castelo_muralha_janelas_2: 3132285065372651043
-      castelo_muralha_janelas_3: 2946682676845386468
-      castelo_muralha_janelas_4: 6268999145411807564
-      castelo_muralha_janelas_5: 3687413224048400325
-      castelo_muralha_janelas_6: 4963026256589165693
-      castelo_muralha_janelas_7: 1428949210949222050
-      castelo_muralha_janelas_8: 7975535999127075931
-      castelo_muralha_janelas_9: 5299520227742043412
       castelo_muralha_janelas_10: 8667244646302622553
       castelo_muralha_janelas_11: 4977621446165614857
       castelo_muralha_janelas_12: 2275745176439409816
@@ -894,6 +888,7 @@ TextureImporter:
       castelo_muralha_janelas_17: 7901547323453072982
       castelo_muralha_janelas_18: 3758580444346907228
       castelo_muralha_janelas_19: 2809824565651460776
+      castelo_muralha_janelas_2: 3132285065372651043
       castelo_muralha_janelas_20: 4837371677362893715
       castelo_muralha_janelas_21: 6464257036259813100
       castelo_muralha_janelas_22: 1066998961337005021
@@ -904,10 +899,17 @@ TextureImporter:
       castelo_muralha_janelas_27: 4318892597819057101
       castelo_muralha_janelas_28: 5029061111144016693
       castelo_muralha_janelas_29: 1435339492095360603
+      castelo_muralha_janelas_3: 2946682676845386468
       castelo_muralha_janelas_30: 5691006858734035697
       castelo_muralha_janelas_31: 2871039436185298376
       castelo_muralha_janelas_32: 3785952112937369915
       castelo_muralha_janelas_33: 6378120269873711767
+      castelo_muralha_janelas_4: 6268999145411807564
+      castelo_muralha_janelas_5: 3687413224048400325
+      castelo_muralha_janelas_6: 4963026256589165693
+      castelo_muralha_janelas_7: 1428949210949222050
+      castelo_muralha_janelas_8: 7975535999127075931
+      castelo_muralha_janelas_9: 5299520227742043412
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

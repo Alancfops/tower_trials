@@ -51,12 +51,14 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 12.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -1602,14 +1604,6 @@ TextureImporter:
     nameFileIdTable:
       castelo_arsenal_arcos_0: 341531638078472266
       castelo_arsenal_arcos_1: 2023257526414148174
-      castelo_arsenal_arcos_2: 343010230992198867
-      castelo_arsenal_arcos_3: 4855104624065997654
-      castelo_arsenal_arcos_4: 1406380083569455443
-      castelo_arsenal_arcos_5: 7766764061935982906
-      castelo_arsenal_arcos_6: 7489617811942993901
-      castelo_arsenal_arcos_7: 4246342566111605509
-      castelo_arsenal_arcos_8: 3715119153113724817
-      castelo_arsenal_arcos_9: 3015441814582047189
       castelo_arsenal_arcos_10: 3694039717506092078
       castelo_arsenal_arcos_11: 1240707497514527385
       castelo_arsenal_arcos_12: 3358008309188936011
@@ -1620,6 +1614,7 @@ TextureImporter:
       castelo_arsenal_arcos_17: 5332618874152989281
       castelo_arsenal_arcos_18: 5443976381142455159
       castelo_arsenal_arcos_19: 6093719131831558592
+      castelo_arsenal_arcos_2: 343010230992198867
       castelo_arsenal_arcos_20: 7862445614042412236
       castelo_arsenal_arcos_21: 3791230592764870555
       castelo_arsenal_arcos_22: 2813482657413646563
@@ -1630,6 +1625,7 @@ TextureImporter:
       castelo_arsenal_arcos_27: 7628716968512634254
       castelo_arsenal_arcos_28: 6914054980176534370
       castelo_arsenal_arcos_29: 4363443537247135813
+      castelo_arsenal_arcos_3: 4855104624065997654
       castelo_arsenal_arcos_30: 8596274483734431440
       castelo_arsenal_arcos_31: 722175557265840958
       castelo_arsenal_arcos_32: 4724983561531915990
@@ -1640,6 +1636,7 @@ TextureImporter:
       castelo_arsenal_arcos_37: 2935617562466619094
       castelo_arsenal_arcos_38: 7401890639670367963
       castelo_arsenal_arcos_39: 5251869206268438983
+      castelo_arsenal_arcos_4: 1406380083569455443
       castelo_arsenal_arcos_40: 7096270055147236478
       castelo_arsenal_arcos_41: 6521554568868088465
       castelo_arsenal_arcos_42: 4598017451867873326
@@ -1650,6 +1647,7 @@ TextureImporter:
       castelo_arsenal_arcos_47: 5387228001078879907
       castelo_arsenal_arcos_48: 8973461370822449341
       castelo_arsenal_arcos_49: 7396874072880724059
+      castelo_arsenal_arcos_5: 7766764061935982906
       castelo_arsenal_arcos_50: 515614178123796479
       castelo_arsenal_arcos_51: 2803586432244376660
       castelo_arsenal_arcos_52: 5938344727412770516
@@ -1660,6 +1658,7 @@ TextureImporter:
       castelo_arsenal_arcos_57: 6282719007285390963
       castelo_arsenal_arcos_58: 7635219000155900512
       castelo_arsenal_arcos_59: 480817284737089192
+      castelo_arsenal_arcos_6: 7489617811942993901
       castelo_arsenal_arcos_60: 7037704870151665550
       castelo_arsenal_arcos_61: 7665565266112189143
       castelo_arsenal_arcos_62: 5988928276036228396
@@ -1667,6 +1666,9 @@ TextureImporter:
       castelo_arsenal_arcos_64: 1363819245203484355
       castelo_arsenal_arcos_65: 6641071967863678635
       castelo_arsenal_arcos_66: 5336732788971695863
+      castelo_arsenal_arcos_7: 4246342566111605509
+      castelo_arsenal_arcos_8: 3715119153113724817
+      castelo_arsenal_arcos_9: 3015441814582047189
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -338,7 +338,7 @@ public class HudProgresso : MonoBehaviour
 
     void AoSubirNivel(int nivel)
     {
-        Mostrar($"Nível {nivel}   espada +{ProgressoJogador.DanoPorNivel}   vida +{ProgressoJogador.VidaPorNivel}", UiTema.Ouro);
+        Mostrar(nivel % 2 == 1 ? $"Nível {nivel}   espada +{ProgressoJogador.DanoPorNivel}   vida +{ProgressoJogador.VidaPorNivel}" : $"Nível {nivel}   vida +{ProgressoJogador.VidaPorNivel}", UiTema.Ouro);
     }
 
     void Mostrar(string msg, Color cor)

@@ -14,6 +14,7 @@ public class Inimigo : MonoBehaviour
     private SpriteRenderer sr;
     private EnemyLife vida;
     private PlayerLife vidaPlayer;
+    private Collider2D corpoPlayer;
 
     [Header("Configurações")]
     public Transform player;
@@ -139,7 +140,12 @@ public class Inimigo : MonoBehaviour
             var p = GameObject.FindGameObjectWithTag("Player");
             if (p) player = p.transform;
         }
-        if (player) vidaPlayer = player.GetComponent<PlayerLife>();
+        if (player)
+        {
+            vidaPlayer = player.GetComponent<PlayerLife>();
+            foreach (var c in player.GetComponents<Collider2D>())
+                if (!c.isTrigger) { corpoPlayer = c; break; }
+        }
 
         rb.gravityScale = 2.5f;
         rb.freezeRotation = true;
@@ -241,6 +247,12 @@ public class Inimigo : MonoBehaviour
             }
             tempoDeEspera = Time.time + tempoReacao;
         }
+        else if (!JogadorNaMesmaAltura())
+        {
+            // Jogador embaixo/em cima de uma laje: perto na horizontal, mas fora de alcance.
+            // Antes o inimigo golpeava assim mesmo e a hitbox atravessava a plataforma.
+            Parar();
+        }
         else if (Time.time >= tempoDeEspera)
         {
             devePerseguir = false;
@@ -275,8 +287,45 @@ public class Inimigo : MonoBehaviour
     {
         if (rb.bodyType != RigidbodyType2D.Dynamic) return;
 
-        float vx = (devePerseguir && estaNoChao) ? direcao * velocidade : 0f;
+        float vx = (devePerseguir && estaNoChao && HaChaoAFrente()) ? direcao * velocidade : 0f;
         rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
+    }
+
+    /// <summary>Sem chão logo à frente (beira de plataforma), o inimigo para em vez de
+    /// cair perseguindo o jogador.</summary>
+    bool HaChaoAFrente()
+    {
+        if (peDoInimigo == null || corpos == null || corpos.Length == 0) return true;
+        float meia = corpos[0].bounds.extents.x;
+        var origem = new Vector2(CentroX + direcao * (meia + 0.15f), peDoInimigo.position.y + 0.2f);
+        return Physics2D.Raycast(origem, Vector2.down, 0.9f, layerChao).collider != null;
+    }
+
+    /// <summary>O corpo do jogador está na altura do corpo do inimigo (não numa laje
+    /// acima/abaixo)? Exige que pelo menos 1/3 da altura do jogador se sobreponha.</summary>
+    public bool JogadorNaMesmaAltura()
+    {
+        if (corpoPlayer == null) return true;
+        return SobrepoeNaAltura(corpoPlayer.bounds);
+    }
+
+    bool SobrepoeNaAltura(Bounds alvo)
+    {
+        if (corpos == null || corpos.Length == 0) return true;
+        var b = corpos[0].bounds;
+        float sobreposicao = Mathf.Min(b.max.y, alvo.max.y) - Mathf.Max(b.min.y, alvo.min.y);
+        return sobreposicao >= alvo.size.y / 3f;
+    }
+
+    /// <summary>Usado pela hitbox: só acerta quem está na mesma altura e na frente
+    /// (ou colado no corpo) — a hitbox do golem cobre os dois lados e passava pela laje.</summary>
+    public bool PodeAcertar(Bounds alvo)
+    {
+        if (!SobrepoeNaAltura(alvo)) return false;
+        if (corpos == null || corpos.Length == 0) return true;
+        float meia = corpos[0].bounds.extents.x;
+        float frente = (alvo.center.x - CentroX) * direcao;
+        return frente > -meia * 0.5f;
     }
 
     void AplicarDirecao()

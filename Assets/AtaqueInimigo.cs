@@ -43,6 +43,7 @@ public class AtaqueInimigo : MonoBehaviour
 
         var player = other.GetComponentInParent<PlayerLife>();
         if (player == null) return;
+        if (inimigo != null && !inimigo.PodeAcertar(other.bounds)) return;
 
         if (player.ReceberDano(dano))
         {

@@ -25,6 +25,9 @@ public class TesteJogo : MonoBehaviour
     [SerializeField] private float duracaoMaximaHitbox = 0.5f;
     [Tooltip("Duração da hitbox no ataque no ar (o clip PularAtacando não tem eventos).")]
     [SerializeField] private float duracaoAtaqueNoAr = 0.25f;
+    [Tooltip("No chão o golpe \"planta\" os pés: o corpo freia até parar e não vira de lado.")]
+    [SerializeField] private float duracaoAtaqueChao = 0.36f;
+    [SerializeField] private float frenagemAtaque = 45f;
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -38,6 +41,7 @@ public class TesteJogo : MonoBehaviour
     private float travaControleAte;
     private float desligarHitboxEm;
     private bool olhandoDireita = true;
+    private float atacandoAte;
 
     // Espelhamento da hitbox da espada
     private Transform ataqueTr;
@@ -80,6 +84,28 @@ public class TesteJogo : MonoBehaviour
         AplicarDirecao();
     }
 
+    void Start() => AssentarNoChao();
+
+    /// <summary>Desce o corpo até encostar no chão. O herói nascia no ar e, com o menu
+    /// pausando o jogo, ficava "flutuando" até a partida começar.</summary>
+    public void AssentarNoChao()
+    {
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+        Physics2D.SyncTransforms();
+        var hits = new RaycastHit2D[8];
+        var filtro = new ContactFilter2D { useTriggers = false };
+        if (layerChao.value != 0) filtro.SetLayerMask(layerChao);
+        int n = rb.Cast(Vector2.down, filtro, hits, 20f);
+        float menor = float.MaxValue;
+        for (int i = 0; i < n; i++)
+            if (hits[i].distance < menor && hits[i].normal.y > 0.5f) menor = hits[i].distance;
+        if (menor == float.MaxValue || menor < 0.01f) return;
+        var p = rb.position + Vector2.down * (menor - 0.01f);
+        rb.position = p;
+        transform.position = new Vector3(p.x, p.y, transform.position.z);
+        rb.linearVelocity = Vector2.zero;
+    }
+
     void Update()
     {
         bool morto = vida != null && vida.EstaMorto;
@@ -104,14 +130,22 @@ public class TesteJogo : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.W))
             ultimoPedidoPulo = Time.time;
 
+        // S / seta para baixo: desce da plataforma (lajes vazadas com PlatformEffector2D).
+        if ((Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) && estaNoChao)
+            DescerPlataforma();
+
         if (animator)
         {
             animator.SetBool(movendoHash, inputH != 0);
             animator.SetBool(saltandoHash, !estaNoChao);
         }
 
-        if (inputH < 0 && olhandoDireita) { olhandoDireita = false; AplicarDirecao(); }
-        else if (inputH > 0 && !olhandoDireita) { olhandoDireita = true; AplicarDirecao(); }
+        bool golpeando = Time.time < atacandoAte;
+        if (!golpeando)
+        {
+            if (inputH < 0 && olhandoDireita) { olhandoDireita = false; AplicarDirecao(); }
+            else if (inputH > 0 && !olhandoDireita) { olhandoDireita = true; AplicarDirecao(); }
+        }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -120,6 +154,8 @@ public class TesteJogo : MonoBehaviour
             // O clip de ataque no ar não chama AtivarAtaque: liga a hitbox por código.
             if (!estaNoChao)
                 LigarHitbox(duracaoAtaqueNoAr);
+            else
+                atacandoAte = Time.time + duracaoAtaqueChao; // golpe no chão: para de correr
         }
     }
 
@@ -139,6 +175,14 @@ public class TesteJogo : MonoBehaviour
         }
 
         if (Time.time < travaControleAte) return; // durante o knockback
+
+        if (Time.time < atacandoAte)
+        {
+            // Antes o corpo seguia a 6 u/s enquanto a animação de golpe tocava: deslizava.
+            float vx = Mathf.MoveTowards(rb.linearVelocity.x, 0f, frenagemAtaque * Time.fixedDeltaTime);
+            rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
+            return;
+        }
 
         rb.linearVelocity = new Vector2(inputH * velocidade, rb.linearVelocity.y);
     }
@@ -168,6 +212,22 @@ public class TesteJogo : MonoBehaviour
             s.x = olhandoDireita ? ataqueEscalaX : -ataqueEscalaX;
             ataqueTr.localScale = s;
         }
+    }
+
+    void DescerPlataforma()
+    {
+        if (peDoPersonagem == null) return;
+        foreach (var c in Physics2D.OverlapCircleAll(peDoPersonagem.position, raioChao + 0.1f, layerChao))
+            if (c.GetComponent<PlatformEffector2D>() != null) StartCoroutine(AtravessarPor(c));
+    }
+
+    System.Collections.IEnumerator AtravessarPor(Collider2D plataforma)
+    {
+        var meus = GetComponents<Collider2D>();
+        foreach (var m in meus) if (!m.isTrigger) Physics2D.IgnoreCollision(m, plataforma, true);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, -2f);
+        yield return new WaitForSeconds(0.35f);
+        foreach (var m in meus) if (m && !m.isTrigger && plataforma) Physics2D.IgnoreCollision(m, plataforma, false);
     }
 
     void LigarHitbox(float duracao)

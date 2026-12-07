@@ -51,12 +51,14 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 12.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -1250,14 +1252,6 @@ TextureImporter:
     nameFileIdTable:
       castelo_biblioteca_alquimia_0: 528787528141772352
       castelo_biblioteca_alquimia_1: 6202925795816912372
-      castelo_biblioteca_alquimia_2: 308155106720595442
-      castelo_biblioteca_alquimia_3: 6318156932076766722
-      castelo_biblioteca_alquimia_4: 4548388218695928961
-      castelo_biblioteca_alquimia_5: 3048267063062478807
-      castelo_biblioteca_alquimia_6: 7257300045776402700
-      castelo_biblioteca_alquimia_7: 3051318111891895652
-      castelo_biblioteca_alquimia_8: 6724658426732836015
-      castelo_biblioteca_alquimia_9: 6137014936887002538
       castelo_biblioteca_alquimia_10: 5259293156188906816
       castelo_biblioteca_alquimia_11: 1684215828732897447
       castelo_biblioteca_alquimia_12: 4975348927314221047
@@ -1268,6 +1262,7 @@ TextureImporter:
       castelo_biblioteca_alquimia_17: 3567245277591016507
       castelo_biblioteca_alquimia_18: 5086163313231647551
       castelo_biblioteca_alquimia_19: 5017977863976704055
+      castelo_biblioteca_alquimia_2: 308155106720595442
       castelo_biblioteca_alquimia_20: 2649450324386228352
       castelo_biblioteca_alquimia_21: 4942223507069108761
       castelo_biblioteca_alquimia_22: 3321212233468357911
@@ -1278,6 +1273,7 @@ TextureImporter:
       castelo_biblioteca_alquimia_27: 110655929257909093
       castelo_biblioteca_alquimia_28: 4159280796093163186
       castelo_biblioteca_alquimia_29: 1374982758074790987
+      castelo_biblioteca_alquimia_3: 6318156932076766722
       castelo_biblioteca_alquimia_30: 8647061079451714042
       castelo_biblioteca_alquimia_31: 1330375616576422682
       castelo_biblioteca_alquimia_32: 514761170621884445
@@ -1288,6 +1284,7 @@ TextureImporter:
       castelo_biblioteca_alquimia_37: 6532672398143078126
       castelo_biblioteca_alquimia_38: 5786694517029619386
       castelo_biblioteca_alquimia_39: 6988491589670527450
+      castelo_biblioteca_alquimia_4: 4548388218695928961
       castelo_biblioteca_alquimia_40: 8761975356400152685
       castelo_biblioteca_alquimia_41: 5543822311699371580
       castelo_biblioteca_alquimia_42: 8319037982658522798
@@ -1298,7 +1295,12 @@ TextureImporter:
       castelo_biblioteca_alquimia_47: 3979197330460348348
       castelo_biblioteca_alquimia_48: 720454898266933878
       castelo_biblioteca_alquimia_49: 4065717594134963381
+      castelo_biblioteca_alquimia_5: 3048267063062478807
       castelo_biblioteca_alquimia_50: 885008807299159875
+      castelo_biblioteca_alquimia_6: 7257300045776402700
+      castelo_biblioteca_alquimia_7: 3051318111891895652
+      castelo_biblioteca_alquimia_8: 6724658426732836015
+      castelo_biblioteca_alquimia_9: 6137014936887002538
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

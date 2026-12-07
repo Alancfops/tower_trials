@@ -12,7 +12,7 @@ using UnityEngine.Tilemaps;
 
 /// <summary>
 /// Aplica as melhorias dos andares de uma vez (pode rodar de novo: é idempotente).
-///  1. Sprites dos chefes: Arkan = Hooded Knight (arte conceitual), Guardião = Medieval King.
+///  1. Sprites dos chefes: Arkan = sprite próprio (Assets/Arkan), Guardião = Medieval King.
 ///     As sheets são refatiadas em grade com pivô nos pés (antes cada quadro tinha um tamanho
 ///     e pivô no centro, e o sprite "pulava" entre quadros).
 ///  2. Vida dos golens.
@@ -48,6 +48,7 @@ public static class MelhoriasAndares
         tipos["esqueleto"] = CriarEsqueleto();
 
         // 3) Cenas.
+        CenarioCastelo.ImportarTexturas();
         foreach (var tema in Temas())
         {
             var cena = EditorSceneManager.OpenScene(tema.cena, OpenSceneMode.Single);
@@ -65,6 +66,22 @@ public static class MelhoriasAndares
 
         AssetDatabase.SaveAssets();
         Debug.Log("[Melhorias] concluído");
+    }
+
+    /// <summary>Só o cenário (fundo, espinhos, tochas), sem mexer em chefes nem inimigos.</summary>
+    [MenuItem("Tower Trials/Aplicar cenário do castelo")]
+    public static void AplicarCenario()
+    {
+        CenarioCastelo.ImportarTexturas();
+        foreach (var tema in Temas())
+        {
+            var cena = EditorSceneManager.OpenScene(tema.cena, OpenSceneMode.Single);
+            AplicarTema(tema);
+            EditorSceneManager.MarkSceneDirty(cena);
+            EditorSceneManager.SaveScene(cena);
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Castelo] cenário aplicado");
     }
 
     // ------------------------------------------------------------------ sheets
@@ -161,21 +178,45 @@ public static class MelhoriasAndares
         public float alturaMinima = 3.8f;
     }
 
+    /// <summary>Arkan: sprite próprio (Assets/Arkan, 64 px de altura). As tiras saem das
+    /// poses parada e de investida, com os pés alinhados no mesmo ponto em todos os quadros.</summary>
     static Chefe CriarArkan()
     {
-        var idle = Fatiar(Hooded + "hooded knight idle.png", 100, 100);
-        var run = Fatiar(Hooded + "hooded knight run.png", 100, 100);
-        var atk = Fatiar(Hooded + "hooded knight attack.png", 180, 100);
+        var idle = Fatiar("Assets/Arkan/arkan_idle.png", 128, 64);
+        var run = Fatiar("Assets/Arkan/arkan_andando.png", 128, 64);
+        var atk = Fatiar("Assets/Arkan/arkan_ataque.png", 128, 64);
 
         string pasta = Pasta("Arkan");
-        var cIdle = Clip(pasta + "/ArkanIdle.anim", idle.quadros, 10, true);
-        var cRun = Clip(pasta + "/ArkanAndando.anim", run.quadros, 12, true);
-        // Estocada: espada estendida nos quadros 8–13.
-        var cAtk = Clip(pasta + "/ArkanAtaque.anim", atk.quadros, 16, false,
-            ("AtivarAtaque", 8), ("DesativarAtaque", 14));
+        var cIdle = Clip(pasta + "/ArkanIdle.anim", idle.quadros, 5, true);
+        var cRun = Clip(pasta + "/ArkanAndando.anim", run.quadros, 8, true);
+        // preparo (0–2) → estocada (3–5) → volta (6)
+        var cAtk = Clip(pasta + "/ArkanAtaque.anim", atk.quadros, 9, false,
+            ("AtivarAtaque", 3), ("DesativarAtaque", 6));
 
         var ctrl = Controller(pasta + "/ArkanController.controller", cIdle, cRun, cAtk, null);
-        return new Chefe { controller = ctrl, spriteInicial = idle.quadros[0], alturaPx = idle.alturaPx };
+        return new Chefe { controller = ctrl, spriteInicial = idle.quadros[0], alturaPx = idle.alturaPx, alturaMinima = 4f };
+    }
+
+    /// <summary>Troca só o sprite do Arkan na sala do trono (mantém posição e colisores).</summary>
+    [MenuItem("Tower Trials/Aplicar sprite do Arkan")]
+    public static void AplicarArkan()
+    {
+        var chefe = CriarArkan();
+        var cena = EditorSceneManager.OpenScene("Assets/SceneFinalGame.unity", OpenSceneMode.Single);
+        var anim = AnimatorDoChefe("ArkanController") ?? AnimatorDoChefe("InimigoFinalController");
+        if (anim == null) { Debug.LogError("[Arkan] chefe não encontrado"); return; }
+        anim.runtimeAnimatorController = chefe.controller;
+        var sr = anim.GetComponent<SpriteRenderer>();
+        sr.sprite = chefe.spriteInicial; sr.flipX = false;
+        float escala = chefe.alturaMinima / (chefe.alturaPx / 100f);
+        anim.transform.localScale = new Vector3(escala, escala, 1f);
+        var srRaiz = anim.GetComponentInParent<EnemyLife>(true).GetComponent<SpriteRenderer>();
+        if (srRaiz) srRaiz.sprite = chefe.spriteInicial;
+        EditorUtility.SetDirty(anim); EditorUtility.SetDirty(sr); EditorUtility.SetDirty(anim.transform);
+        EditorSceneManager.MarkSceneDirty(cena);
+        EditorSceneManager.SaveScene(cena);
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Arkan] sprite novo aplicado, escala {escala:0.00}");
     }
 
     static Chefe CriarGuardiao()
@@ -588,6 +629,7 @@ public static class MelhoriasAndares
         public (float x, int largura)[] espinhos = { };
         public (float x, string sprite, float y, float escala)[] decoracao = { };
         public (float x, bool azul)[] tochas = { };
+        public CenarioCastelo.Estilo estilo;   // fundo novo (folhas remake); substitui a decoração antiga
     }
 
     static IEnumerable<Tema> Temas()
@@ -596,6 +638,7 @@ public static class MelhoriasAndares
         yield return new Tema
         {
             cena = "Assets/scene2.unity",
+            estilo = new CenarioCastelo.Estilo { embaixo = new[] { "estante_armas", "armas", "estandarte_vermelho", "barris", "armadura" }, miudos = new[] { "barril", "caixote" }, emCima = new[] { "vitral", "estandarte_vermelho_2" } },
             luz = new Color(1f, 0.93f, 0.82f), intensidade = 1f,
             mexerParede = false, ceu = new Color(1f, 0.78f, 0.62f), fundoCamera = new Color(0.16f, 0.1f, 0.12f),
             inimigos = new[] { (50f, "goblin"), (52.5f, "goblin"), (84f, "goblin"), (86.5f, "goblin"), (96f, "goblin") },
@@ -607,6 +650,7 @@ public static class MelhoriasAndares
         yield return new Tema
         {
             cena = "Assets/SceneGoblinFinal.unity",
+            estilo = new CenarioCastelo.Estilo { embaixo = new[] { "cortina_vermelha", "bau_aberto", "armas_2", "estandarte_haste", "barris" }, miudos = new[] { "barril", "caixote", "bau" }, emCima = new[] { "estandarte_vermelho_2", "vitral" } },
             luz = new Color(1f, 0.82f, 0.62f), intensidade = 0.95f,
             parede = new Color(0.78f, 0.66f, 0.45f), ceu = new Color(1f, 0.55f, 0.4f), fundoCamera = new Color(0.18f, 0.08f, 0.05f),
             inimigos = new[] { (46f, "goblin"), (48.5f, "goblin"), (76f, "goblin"), (78.5f, "goblin"), (90f, "goblin") },
@@ -619,6 +663,7 @@ public static class MelhoriasAndares
         yield return new Tema
         {
             cena = "Assets/SceneGolemInicial.unity",
+            estilo = new CenarioCastelo.Estilo { embaixo = new[] { "estante_armas", "armadura", "armadura_2", "mesa", "escudo" }, miudos = new[] { "caixote", "barril" }, emCima = new[] { "vitral", "estandarte_azul_2" } },
             luz = new Color(0.82f, 0.88f, 1f), intensidade = 1.1f,
             parede = new Color(0.72f, 0.72f, 0.78f), ceu = new Color(0.6f, 0.66f, 0.85f), fundoCamera = new Color(0.06f, 0.07f, 0.1f),
             inimigos = new[] { (56f, "golem"), (66f, "goblin"), (68.5f, "goblin"), (92f, "golem"), (117f, "golem") },
@@ -632,6 +677,7 @@ public static class MelhoriasAndares
         yield return new Tema
         {
             cena = "Assets/SceneGolemFinal.unity",
+            estilo = new CenarioCastelo.Estilo { embaixo = new[] { "braseiro", "bigorna", "armas", "barris", "estante_armas" }, miudos = new[] { "barril", "caixote" }, emCima = new[] { "estandarte_vermelho_2", "vitral" } },
             luz = new Color(1f, 0.74f, 0.52f), intensidade = 1f,
             parede = new Color(0.62f, 0.46f, 0.36f), ceu = new Color(0.9f, 0.45f, 0.3f), fundoCamera = new Color(0.14f, 0.06f, 0.03f),
             inimigos = new[] { (55f, "golem"), (75f, "golem"), (88f, "goblin"), (90.5f, "goblin") },
@@ -644,6 +690,7 @@ public static class MelhoriasAndares
         yield return new Tema
         {
             cena = "Assets/SceneGuardiaoInicial.unity",
+            estilo = new CenarioCastelo.Estilo { embaixo = new[] { "estante_livros", "cortina_azul", "escrivaninha", "estante_livros_2", "globo", "estandarte_azul" }, miudos = new[] { "velas", "cadeira" }, emCima = new[] { "vitral", "estandarte_azul_2" } },
             luz = new Color(0.62f, 0.72f, 1f), intensidade = 0.95f,
             parede = new Color(0.58f, 0.62f, 0.78f), ceu = new Color(0.55f, 0.62f, 1f), fundoCamera = new Color(0.03f, 0.04f, 0.1f),
             // a guarda do rei: cavaleiros no lugar de golens e goblins
@@ -658,6 +705,7 @@ public static class MelhoriasAndares
         yield return new Tema
         {
             cena = "Assets/SceneFinalGame.unity",
+            estilo = new CenarioCastelo.Estilo { embaixo = new[] { "cortina_vermelha", "armadura", "braseiro", "armadura_2", "estandarte_haste" }, miudos = new[] { "bau" }, emCima = new[] { "vitral", "estandarte_vermelho_2" } },
             luz = new Color(1f, 0.62f, 0.62f), intensidade = 1f,
             parede = new Color(0.72f, 0.42f, 0.42f), ceu = new Color(0.8f, 0.3f, 0.4f), fundoCamera = new Color(0.12f, 0.02f, 0.04f),
             // mortos-vivos de Arkan guardam o caminho até o trono
@@ -710,7 +758,15 @@ public static class MelhoriasAndares
         AssentarNoChao(yChao);
         var rmChao = chao.GetComponent<TilemapRenderer>();
         foreach (var (x, largura) in tema.espinhos) CriarEspinhos(raiz, x, yChao, largura, rmChao);
-        foreach (var (x, sprite, y, escala) in tema.decoracao) CriarDecoracao(raiz, x, yChao, sprite, y, escala);
+        if (tema.estilo != null)
+        {
+            CenarioCastelo.Montar(yChao, tema.estilo, tema.mexerParede ? tema.parede : new Color(0.92f, 0.9f, 0.86f));
+            var saida = Object.FindObjectsByType<PortalDeSaida>(FindObjectsInactive.Include).FirstOrDefault();
+            float fim = saida ? saida.transform.position.x : 120f;
+            CenarioCastelo.CriarPlataformas(raiz.transform, yChao, 14f, fim, tema.cena.Sum(c => (int)c));
+        }
+        else
+            foreach (var (x, sprite, y, escala) in tema.decoracao) CriarDecoracao(raiz, x, yChao, sprite, y, escala);
         foreach (var (x, azul) in tema.tochas) CriarTocha(raiz, x, yChao, azul);
     }
 

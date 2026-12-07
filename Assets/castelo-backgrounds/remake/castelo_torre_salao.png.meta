@@ -51,12 +51,14 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 12.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -1074,14 +1076,6 @@ TextureImporter:
     nameFileIdTable:
       castelo_torre_salao_0: 209740818066835959
       castelo_torre_salao_1: 4932382391523514596
-      castelo_torre_salao_2: 3099488335867059235
-      castelo_torre_salao_3: 5850130591460185563
-      castelo_torre_salao_4: 503024312049951124
-      castelo_torre_salao_5: 7508518764727744447
-      castelo_torre_salao_6: 1259963579729514726
-      castelo_torre_salao_7: 6250383030274573247
-      castelo_torre_salao_8: 5185174377709934565
-      castelo_torre_salao_9: 259388832983534053
       castelo_torre_salao_10: 6791945632615008250
       castelo_torre_salao_11: 3025236287043435400
       castelo_torre_salao_12: 282326182874808145
@@ -1092,6 +1086,7 @@ TextureImporter:
       castelo_torre_salao_17: 5753917240415311829
       castelo_torre_salao_18: 3007778870680836056
       castelo_torre_salao_19: 4785218979659857033
+      castelo_torre_salao_2: 3099488335867059235
       castelo_torre_salao_20: 4648801521394019540
       castelo_torre_salao_21: 2503804795540947932
       castelo_torre_salao_22: 1974180662012671975
@@ -1102,6 +1097,7 @@ TextureImporter:
       castelo_torre_salao_27: 7483513168899582205
       castelo_torre_salao_28: 8108672181945998477
       castelo_torre_salao_29: 1287009606302854276
+      castelo_torre_salao_3: 5850130591460185563
       castelo_torre_salao_30: 8896942141969438507
       castelo_torre_salao_31: 151132297077126890
       castelo_torre_salao_32: 3717587919201080345
@@ -1112,9 +1108,15 @@ TextureImporter:
       castelo_torre_salao_37: 4240618994690717960
       castelo_torre_salao_38: 2822375033312463434
       castelo_torre_salao_39: 1448116996659491360
+      castelo_torre_salao_4: 503024312049951124
       castelo_torre_salao_40: 1482066090512585814
       castelo_torre_salao_41: 6934359458916487855
       castelo_torre_salao_42: 4384929425656318726
+      castelo_torre_salao_5: 7508518764727744447
+      castelo_torre_salao_6: 1259963579729514726
+      castelo_torre_salao_7: 6250383030274573247
+      castelo_torre_salao_8: 5185174377709934565
+      castelo_torre_salao_9: 259388832983534053
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

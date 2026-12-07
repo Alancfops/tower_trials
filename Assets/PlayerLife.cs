@@ -203,6 +203,12 @@ public class PlayerLife : MonoBehaviour
         var rb = GetComponent<Rigidbody2D>();
         if (rb) rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
 
+        // Animação de queda (o controller do herói tem o gatilho "morrendo").
+        var anim = GetComponent<Animator>();
+        if (anim != null)
+            foreach (var p in anim.parameters)
+                if (p.name == "morrendo") { anim.SetTrigger("morrendo"); break; }
+
         // Tela de derrota (Tentar novamente / Menu principal). Antes: fade + "Fim de jogo!" e
         // recarregava a cena sozinho.
         TelaDerrota.Mostrar();
