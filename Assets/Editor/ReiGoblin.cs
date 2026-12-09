@@ -32,6 +32,7 @@ public static class ReiGoblin
         // A ficha só tem corrida: em 6 fps e devagar, vira uma passada pesada.
         andar = new ChefeVisual.Anim { tira = "rei_correr", fps = 6, loop = true },
         velocidade = 1.6f,
+        quadrosImpacto = new[] { 3 },   // golpe com o arco
         // Prepara (0–2), golpe com o arco (3) e segura o impacto um quadro.
         ataque = new ChefeVisual.Anim { tira = "rei_ataque", quadros = new[] { 0, 1, 2, 3, 3 }, fps = 8,
             eventos = new[] { ("AtivarAtaque", 3f), ("DesativarAtaque", 4.6f) } },

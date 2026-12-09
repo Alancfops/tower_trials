@@ -55,6 +55,8 @@ public static class CavaleiroSombrio
         Clip(Clips + "GuardiaoCombo.anim", basico.Concat(forte).ToArray(), 10, false,
             ("AtivarAtaque", 1), ("DesativarAtaque", 4), ("AtivarAtaque", 8), ("DesativarAtaque", 9));
         Clip(Clips + "GuardiaoMorte.anim", morrer, 10, false);
+        // Hitbox: os dois golpes do combo (corte baixo e arco descendo).
+        ChefeVisual.AjustarCombate(raiz.gameObject, modelo, idle[0], new[] { basico[2], basico[3], forte[2] }, "Cavaleiro", false);
 
         // Sprite inicial e tempo para a queda terminar antes de o chefe sumir.
         var sr = modelo.GetComponent<SpriteRenderer>();

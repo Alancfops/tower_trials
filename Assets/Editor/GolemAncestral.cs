@@ -19,8 +19,8 @@ public static class GolemAncestral
         pastaClips = "Assets/Animacoes/GolemAncestral/",
         prefixo = "GolemAncestral",
         celW = 245, celH = 109, pivoX = 109, alturaPx = 72,
-        // altura parada ≈ 4,2 u (72 px × escala 1,5 do Modelo / 26), um pouco maior que o Rei Goblin
-        ppuFixo = 26f,
+        // altura parada ≈ 7,5 u (72 px × escala 1,5 do Modelo / 14,4), perto do golem antigo
+        ppuFixo = 14.4f,
         ehChefe = a => a.runtimeAnimatorController != null &&
             (a.runtimeAnimatorController.name == "GolemBossController" || a.runtimeAnimatorController.name == "GolemAncestralController"),
         // Respira devagar entre duas poses parecidas.
@@ -33,5 +33,7 @@ public static class GolemAncestral
         morte = new ChefeVisual.Anim { tira = "golem_morrer", fps = 12 },
         segurarMorte = 0.4f,   // total 0,9 s (o smoke test espera sumir em 1 s)
         velocidade = 1.3f,     // passos pesados
+        quadrosImpacto = new[] { 2 },   // punho à frente
+        ajustarCorpo = true,            // o colisor do golem antigo tinha o dobro da altura
     }.Aplicar();
 }

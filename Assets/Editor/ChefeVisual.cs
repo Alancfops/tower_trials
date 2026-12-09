@@ -29,6 +29,10 @@ public class ChefeVisual
     public float segurarMorte = 0.5f;   // tempo no chão antes de o chefe sumir
     /// <summary>Se > 0, velocidade de perseguição do chefe (passo de caminhada, não corrida).</summary>
     public float velocidade;
+    /// <summary>Quadros do clip de ataque em que o golpe acerta (definem a hitbox e o alcance).</summary>
+    public int[] quadrosImpacto;
+    /// <summary>Encolhe o colisor do corpo para o tamanho do sprite parado (o do golem antigo era o dobro).</summary>
+    public bool ajustarCorpo;
 
     public void Aplicar()
     {
@@ -59,7 +63,7 @@ public class ChefeVisual
 
         var cIdle = Clip(idle, ppu, pivo, "Idle", out var quadrosIdle);
         var cAndar = Clip(andar, ppu, pivo, "Andando", out _);
-        var cAtaque = Clip(ataque, ppu, pivo, "Ataque", out _);
+        var cAtaque = Clip(ataque, ppu, pivo, "Ataque", out var quadrosAtaque);
         var cMorte = Clip(morte, ppu, pivo, "Morte", out var quadrosMorte);
 
         animator.runtimeAnimatorController = Controller(cIdle, cAndar, cAtaque, cMorte);
@@ -78,6 +82,8 @@ public class ChefeVisual
         if (p != null) { p.floatValue = quadrosMorte.Length / morte.fps + segurarMorte; soVida.ApplyModifiedProperties(); }
 
         if (velocidade > 0) DefinirVelocidade(raiz.gameObject, velocidade, prefixo);
+        if (quadrosImpacto != null)
+            AjustarCombate(raiz.gameObject, t, quadrosIdle[0], quadrosImpacto.Select(i => quadrosAtaque[i]).ToArray(), prefixo, ajustarCorpo);
 
         // Retrato da barra de vida do chefe.
         var spriteRetrato = retrato != null ? Retrato(pastaSprites + retrato) : null;
@@ -135,6 +141,124 @@ public class ChefeVisual
         morrer.AddCondition(AnimatorConditionMode.If, 0, "morrendo");
         AssetDatabase.SaveAssets();
         return ctl;
+    }
+
+    /// <summary>
+    /// Hitbox do golpe e alcance a partir dos quadros: o que aparece no impacto, não está no
+    /// quadro parado e passa da frente do corpo é a arma/punho. A hitbox vai do tronco até a ponta
+    /// do golpe (quem está colado no chefe também leva) e o raioAtaque é o alcance dela.
+    /// A pose da cena olha para a direita; o Inimigo espelha a hitbox ao virar.
+    /// </summary>
+    public static void AjustarCombate(GameObject chefe, Transform modelo, Sprite parado, Sprite[] impactos, string prefixo, bool ajustarCorpo)
+    {
+        var ia = chefe.GetComponent<Inimigo>();
+        var corpo = chefe.GetComponents<Collider2D>().FirstOrDefault(c => !c.isTrigger);
+        if (ia == null || corpo == null) { Debug.LogWarning($"[{prefixo}] sem Inimigo/corpo: hitbox não ajustada"); return; }
+        var soIa = new SerializedObject(ia);
+        var area = soIa.FindProperty("ataqueArea").objectReferenceValue as GameObject;
+        if (area == null) { Debug.LogWarning($"[{prefixo}] sem ataqueArea: hitbox não ajustada"); return; }
+
+        // px do sprite (origem no canto de baixo do retângulo) -> coordenadas locais da raiz
+        float ppu = parado.pixelsPerUnit;
+        Vector2 Local(Sprite s, float px, float py) => new Vector2(
+            modelo.localPosition.x + (px - s.pivot.x) / ppu * modelo.localScale.x,
+            modelo.localPosition.y + (py - s.pivot.y) / ppu * modelo.localScale.y);
+
+        var mParado = Mascara(parado);
+        // frente do corpo parado (80% das colunas): o golpe é o que passa dela
+        var colunas = new List<int>();
+        for (int x = 0; x < mParado.GetLength(0); x++)
+            for (int y = 0; y < mParado.GetLength(1); y++)
+                if (mParado[x, y]) colunas.Add(x);
+        colunas.Sort();
+        int frentePx = colunas[(int)(colunas.Count * 0.8f)];
+        float pe = Local(parado, 0, parado.pivot.y).y;
+        float centroX = corpo.offset.x;
+
+        // pontas do golpe: pixels novos além da frente do corpo (percentis cortam lascas soltas)
+        var xs = new List<float>(); var ys = new List<float>();
+        foreach (var s in impactos)
+        {
+            var m = Mascara(s);
+            int w = m.GetLength(0), h = m.GetLength(1);
+            for (int x = 0; x < w; x++)
+                for (int y = 0; y < h; y++)
+                {
+                    if (!m[x, y] || x <= frentePx) continue;
+                    if (Perto(mParado, x, y, 2)) continue;
+                    var l = Local(s, x, y); xs.Add(l.x); ys.Add(l.y);
+                }
+        }
+        if (xs.Count < 10) { Debug.LogWarning($"[{prefixo}] golpe não encontrado nos quadros: hitbox não ajustada"); return; }
+        xs.Sort(); ys.Sort();
+        float P(List<float> l, float q) => l[Mathf.Clamp((int)(l.Count * q), 0, l.Count - 1)];
+        float xMax = P(xs, 0.97f);
+        float xMin = Mathf.Min(P(xs, 0.03f), centroX);
+        float yMin = Mathf.Min(P(ys, 0.03f), pe + 0.1f);          // pega quem está no chão
+        float yMax = Mathf.Max(P(ys, 0.97f), pe + 1.4f);          // e quem está de pé na frente
+
+        var t = area.transform;
+        t.localPosition = new Vector3((xMin + xMax) / 2f, (yMin + yMax) / 2f, t.localPosition.z);
+        t.localScale = Vector3.one;
+        var caixa = area.GetComponent<BoxCollider2D>();
+        foreach (var c in area.GetComponents<Collider2D>()) if (c != caixa) Object.DestroyImmediate(c);
+        if (caixa == null) caixa = area.AddComponent<BoxCollider2D>();
+        caixa.isTrigger = true;
+        caixa.offset = Vector2.zero;
+        caixa.size = new Vector2(xMax - xMin, yMax - yMin);
+        EditorUtility.SetDirty(t); EditorUtility.SetDirty(caixa);
+
+        // decide golpear quando o jogador já está dentro do alcance (com folga)
+        var raio = soIa.FindProperty("raioAtaque");
+        float novoRaio = Mathf.Max(0.8f, (xMax - centroX) * 0.8f);
+        Debug.Log($"[{prefixo}] hitbox x {xMin:0.00}..{xMax:0.00} y {yMin:0.00}..{yMax:0.00}  raioAtaque {raio.floatValue} -> {novoRaio:0.00}");
+        raio.floatValue = novoRaio;
+        soIa.ApplyModifiedProperties();
+
+        if (ajustarCorpo && corpo is BoxCollider2D box)
+        {
+            // corpo do tamanho do sprite parado: mesma base, largura do miolo (10–90% das colunas)
+            var cols = new List<float>(); float topo = float.MinValue;
+            int w = mParado.GetLength(0), h = mParado.GetLength(1);
+            for (int x = 0; x < w; x++)
+                for (int y = 0; y < h; y++)
+                    if (mParado[x, y]) { var l = Local(parado, x, y); cols.Add(l.x); topo = Mathf.Max(topo, l.y); }
+            cols.Sort();
+            float base_ = box.offset.y - box.size.y / 2f;
+            float esq = P(cols, 0.1f), dir = P(cols, 0.9f);
+            float alto = (topo - base_) * 0.92f;
+            Debug.Log($"[{prefixo}] corpo {box.size} -> ({dir - esq:0.00}, {alto:0.00})");
+            box.offset = new Vector2((esq + dir) / 2f, base_ + alto / 2f);
+            box.size = new Vector2(dir - esq, alto);
+            EditorUtility.SetDirty(box);
+        }
+    }
+
+    static bool Perto(bool[,] m, int x, int y, int r)
+    {
+        int w = m.GetLength(0), h = m.GetLength(1);
+        for (int dx = -r; dx <= r; dx++)
+            for (int dy = -r; dy <= r; dy++)
+            {
+                int a = x + dx, b = y + dy;
+                if (a >= 0 && b >= 0 && a < w && b < h && m[a, b]) return true;
+            }
+        return false;
+    }
+
+    /// <summary>Alfa do quadro, lido direto do PNG (a textura importada não é legível).</summary>
+    static bool[,] Mascara(Sprite s)
+    {
+        var tex = new Texture2D(2, 2);
+        tex.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(s)));
+        var r = s.rect;
+        var m = new bool[(int)r.width, (int)r.height];
+        var px = tex.GetPixels32();
+        for (int x = 0; x < r.width; x++)
+            for (int y = 0; y < r.height; y++)
+                m[x, y] = px[((int)r.y + y) * tex.width + (int)r.x + x].a > 128;
+        Object.DestroyImmediate(tex);
+        return m;
     }
 
     public static void DefinirVelocidade(GameObject chefe, float v, string prefixo)
