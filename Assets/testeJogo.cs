@@ -58,6 +58,9 @@ public class TesteJogo : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        // A física roda a 50 Hz e a tela a 60+ Hz: sem interpolação o herói anda "aos degraus"
+        // e a câmera que o segue treme (parecia lag mesmo com FPS alto).
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         vida = GetComponent<PlayerLife>();

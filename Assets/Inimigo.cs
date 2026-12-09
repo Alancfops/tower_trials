@@ -74,6 +74,7 @@ public class Inimigo : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (rb) rb.interpolation = RigidbodyInterpolation2D.Interpolate; // sem tremer entre passos de física
         vida = GetComponent<EnemyLife>();
 
         var modelo = transform.Find("Modelo");
