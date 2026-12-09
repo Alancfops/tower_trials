@@ -12557,7 +12557,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741824
+      m_AllTileFlags: 1073741825
   - first: {x: -21, y: 2, z: 0}
     second:
       serializedVersion: 2
@@ -14257,7 +14257,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741824
+      m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - serializedVersion: 2
@@ -24185,7 +24185,7 @@ MonoBehaviour:
   lifeText: {fileID: 1059720347}
   maxLife: 40
   currentLife: 0
-  tempoAnimacaoMorte: 0.6
+  tempoAnimacaoMorte: 0.9
   escalarComNivel: 1
   vidaExtraPorNivel: 0.2
   curaPlayerAoMorrer: 0
@@ -24210,7 +24210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inimigo
   estaAtacando: 0
   player: {fileID: 293818113}
-  velocidade: 3
+  velocidade: 1.8
   raioAtaque: 4
   tempoEntreAtaques: 1
   tempoReacao: 1
@@ -27240,9 +27240,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 815424164945274260, guid: ca36e8d0c66b4ee42a4c90d69831bfc9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0b8cd89765a80a6f08056258c2492b6e, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -33716,7 +33716,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4723107735738678597, guid: 2032d3f9650147f4a9738cf72518c055, type: 3}
+  m_Sprite: {fileID: 3320581540065259339, guid: 4c41f51252cf6ff9d85793b3d1a34c7a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
