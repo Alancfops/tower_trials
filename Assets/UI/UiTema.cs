@@ -30,9 +30,9 @@ public static class UiTema
 
     // ---------------------------------------------------------------- fontes
 
-    public enum Fonte { Corpo, Forte, Titulo }
+    public enum Fonte { Corpo, Forte, Titulo, Numeros }
 
-    static TMP_FontAsset fonteTitulo, fonteCorpo, fonteForte;
+    static TMP_FontAsset fonteTitulo, fonteCorpo, fonteForte, fonteNumeros;
 
     /// <summary>Jacquard 12: gótica pixelada, só para títulos grandes (sempre em minúsculas e maiúsculas, nunca tudo em caixa alta).</summary>
     public static TMP_FontAsset FonteTitulo => Obter(ref fonteTitulo, "UI/Jacquard12");
@@ -40,6 +40,8 @@ public static class UiTema
     public static TMP_FontAsset FonteCorpo => Obter(ref fonteCorpo, "UI/PixelifySans");
     /// <summary>Pixelify Sans Bold: itens de menu e números.</summary>
     public static TMP_FontAsset FonteForte => Obter(ref fonteForte, "UI/PixelifySans-Bold");
+    /// <summary>Press Start 2P: números de vida (na Pixelify pequena o 3 parecia 8). Tamanhos múltiplos de 8.</summary>
+    public static TMP_FontAsset FonteNumeros => Obter(ref fonteNumeros, "UI/PressStart2P");
 
     static TMP_FontAsset Obter(ref TMP_FontAsset campo, string caminho)
     {
@@ -262,7 +264,7 @@ public static class UiTema
         Fonte fonte = Fonte.Corpo, TextAlignmentOptions alinhamento = TextAlignmentOptions.Center)
     {
         var t = Rect(nome, pai).gameObject.AddComponent<TextMeshProUGUI>();
-        t.font = fonte == Fonte.Titulo ? FonteTitulo : fonte == Fonte.Forte ? FonteForte : FonteCorpo;
+        t.font = fonte switch { Fonte.Titulo => FonteTitulo, Fonte.Forte => FonteForte, Fonte.Numeros => FonteNumeros, _ => FonteCorpo };
         t.text = conteudo;
         t.fontSize = tamanho;
         t.color = cor;

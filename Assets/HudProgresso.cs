@@ -51,7 +51,7 @@ public class HudProgresso : MonoBehaviour
 
     private CanvasGroup grupo, grupoChefe, grupoBanner;
     private Image hpFill, hpRastro, xpFill, chefeFill, chefeRastro;
-    private TextMeshProUGUI hpTexto, nivelTexto, pontosTexto, chefeNome, mensagem, bannerTitulo, bannerSub;
+    private TextMeshProUGUI hpTexto, nivelTexto, pontosTexto, chefeNome, chefeHpTexto, mensagem, bannerTitulo, bannerSub;
     private Coroutine rotinaMensagem;
 
     private PlayerLife player;
@@ -106,8 +106,8 @@ public class HudProgresso : MonoBehaviour
 
         // Barra de vida: moldura do próprio pacote do cenário, em escala 4x exata (118x13 texels)
         Barra(raiz, "Vida", new Vector2(128, -4), 472f, out hpFill, out hpRastro);
-        hpTexto = UiTema.Sombra(UiTema.Texto(raiz, "VidaTexto", "", 30, UiTema.CorTexto, UiTema.Fonte.Forte, TextAlignmentOptions.Left));
-        UiTema.Posicionar(hpTexto.rectTransform, new Vector2(0, 1), new Vector2(616, -6), new Vector2(160, 48));
+        hpTexto = UiTema.Sombra(UiTema.Texto(raiz, "VidaTexto", "", 24, UiTema.CorTexto, UiTema.Fonte.Numeros, TextAlignmentOptions.Left));
+        UiTema.Posicionar(hpTexto.rectTransform, new Vector2(0, 1), new Vector2(616, -6), new Vector2(240, 48));
 
         // XP: barra fina logo abaixo
         var xpFundo = UiTema.Imagem(raiz, "XP", UiTema.MolduraFina, Color.white, true);
@@ -181,8 +181,12 @@ public class HudProgresso : MonoBehaviour
         chefeNome = UiTema.Sombra(UiTema.Texto(raiz, "Nome", a.chefe ?? "", 64, UiTema.CorTexto, UiTema.Fonte.Titulo), 8f);
         UiTema.Posicionar(chefeNome.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, 0), new Vector2(800, 72));
 
-        Barra(raiz, "Barra", new Vector2(0, -70), 800, out chefeFill, out chefeRastro, false);
+        var barra = Barra(raiz, "Barra", new Vector2(0, -70), 800, out chefeFill, out chefeRastro, false);
         chefeFill.color = new Color(0.85f, 0.6f, 0.7f); // tom mais sombrio que a do herói
+        // vida em números, em preto sobre a barra
+        chefeHpTexto = UiTema.Texto(barra, "VidaNumeros", "", 24, Color.black, UiTema.Fonte.Numeros);
+        UiTema.Esticar(chefeHpTexto.rectTransform);
+        chefeHpTexto.textWrappingMode = TextWrappingModes.NoWrap;
     }
 
     void MontarMensagens()
@@ -302,6 +306,7 @@ public class HudProgresso : MonoBehaviour
             AnimarBarra(ref chefeHp, ref chefeTrilha, ref esperaTrilhaChefe, alvo, imediato, dt);
             chefeFill.fillAmount = chefeHp;
             chefeRastro.fillAmount = chefeTrilha;
+            chefeHpTexto.text = $"{Mathf.Max(0, chefe.currentLife)}/{chefe.maxLife}";
             bool perto = player && Mathf.Abs(chefe.transform.position.x - player.transform.position.x) < 17f;
             mostrar = !chefe.EstaMorto && (perto || chefe.currentLife < chefe.maxLife);
             if (string.IsNullOrEmpty(chefeNome.text)) chefeNome.text = "Chefe";
