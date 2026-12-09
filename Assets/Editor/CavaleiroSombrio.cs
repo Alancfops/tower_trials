@@ -41,15 +41,14 @@ public static class CavaleiroSombrio
         Debug.Log($"[Cavaleiro] ppu={ppu:0.0} escalaModelo={escala:0.###} alturaColisor={corpo.size.y:0.00}");
 
         var idle = Fatiar("cavaleiro_idle", ppu, pivo);
-        var andar = Fatiar("cavaleiro_andar", ppu, pivo);
+        var correr = Fatiar("cavaleiro_correr", ppu, pivo);
         var basico = Fatiar("cavaleiro_basico", ppu, pivo);
         var forte = Fatiar("cavaleiro_forte", ppu, pivo);
         var morrer = Fatiar("cavaleiro_morrer", ppu, pivo);
 
         Clip(Clips + "GuardiaoIdle.anim", idle, 6, true);
-        // A folha só tem corrida: o andar foi gerado do idle 0 (pernas balançando em fases
-        // opostas, espada e capa presas ao corpo, leve sobe-e-desce).
-        Clip(Clips + "GuardiaoAndando.anim", andar, 8, true);
+        // A folha só tem corrida: em 6 fps e devagar, vira passada.
+        Clip(Clips + "GuardiaoAndando.anim", correr, 6, true);
         ChefeVisual.DefinirVelocidade(raiz.gameObject, 1.8f, "Cavaleiro");
         // Combo: ataque básico (0–5) emendado no ataque forte (6–9).
         // Golpe 1: corte baixo e arco grande (1–3). Golpe 2: arco descendo (8).
